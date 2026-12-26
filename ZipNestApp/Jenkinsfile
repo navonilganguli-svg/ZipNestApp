@@ -1,0 +1,57 @@
+pipeline {
+    agent any
+
+    tools {
+        // These names must match the tools configured in Jenkins
+        // (Manage Jenkins -> Tools). Rename if yours differ.
+        maven 'M3'
+        jdk 'jdk17'
+    }
+
+    environment {
+        DB_URL      = 'jdbc:postgresql://localhost:5432/zipnestDB'
+        DB_USER     = 'postgres'
+        DB_PASSWORD = credentials('zipnest-db-password')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // When the job is configured to pull SCM, delete this stage.
+                git branch: 'main', url: 'REPLACE_WITH_YOUR_REPO_URL'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn -B clean package'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn -B test'
+            }
+            post {
+                always {
+                    junit 'target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'ZipNest build succeeded.'
+        }
+        failure {
+            echo 'ZipNest build failed - check the logs.'
+        }
+    }
+}

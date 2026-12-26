@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="ZipNestApp/src/main/java"/>
+	<classpathentry kind="lib" path="__MACOSX/ZipNestApp/target/._original-zipnest.jar"/>
+	<classpathentry kind="lib" path="__MACOSX/ZipNestApp/target/._zipnest.jar"/>
+	<classpathentry kind="lib" path="ZipNestApp/target/original-zipnest.jar"/>
+	<classpathentry kind="lib" path="ZipNestApp/target/zipnest.jar"/>
+	<classpathentry kind="output" path="ZipNestApp/target/classes"/>
+</classpath>
